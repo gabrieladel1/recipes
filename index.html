@@ -28,20 +28,20 @@
     --font-serif: "Playfair Display", Georgia, "Times New Roman", serif;
   }
   body.bar-mode {
-    --bg: #09090B;
-    --card: #09090B;
-    --surface-subtle: #141218;
-    --surface-muted: #1B1821;
-    --blush: rgba(212, 175, 114, 0.18);
-    --blush-bg: #0F0E13;
-    --ink: #F5EFE6;
-    --muted: #A99E92;
-    --muted-light: #786F66;
-    --accent: #D4AF72;
-    --accent-dark: #E8C98F;
-    --accent-soft: rgba(212, 175, 114, 0.14);
-    --border: rgba(217, 180, 119, 0.18);
-    --border-strong: rgba(217, 180, 119, 0.55);
+    --bg: #FFFDF7;
+    --card: #FFFDF7;
+    --surface-subtle: #F6F1E7;
+    --surface-muted: #FFF1B8;
+    --blush: #FFE0D4;
+    --blush-bg: #FDF1DF;
+    --ink: #040404;
+    --muted: #645B52;
+    --muted-light: #8C8276;
+    --accent: #E5451F;
+    --accent-dark: #C23514;
+    --accent-soft: #FFE8DF;
+    --border: #EBE3D5;
+    --border-strong: #040404;
   }
   * { box-sizing: border-box; margin: 0; padding: 0; }
   ::-webkit-scrollbar { width: 5px; height: 2px; }
@@ -50,12 +50,12 @@
   ::-webkit-scrollbar-thumb:hover { background: rgba(4, 4, 4, 0.38); }
   ::-webkit-scrollbar-button { display: none; width: 0; height: 0; }
   body.bar-mode::-webkit-scrollbar-thumb,
-  body.bar-mode *::-webkit-scrollbar-thumb { background: rgba(212, 175, 114, 0.28); }
+  body.bar-mode *::-webkit-scrollbar-thumb { background: rgba(4, 4, 4, 0.2); }
   body.bar-mode::-webkit-scrollbar-thumb:hover,
-  body.bar-mode *::-webkit-scrollbar-thumb:hover { background: rgba(212, 175, 114, 0.5); }
+  body.bar-mode *::-webkit-scrollbar-thumb:hover { background: rgba(229, 69, 31, 0.5); }
   @supports not selector(::-webkit-scrollbar) {
     * { scrollbar-width: thin; scrollbar-color: rgba(4, 4, 4, 0.2) transparent; }
-    body.bar-mode, body.bar-mode * { scrollbar-color: rgba(212, 175, 114, 0.3) transparent; }
+    body.bar-mode, body.bar-mode * { scrollbar-color: rgba(4, 4, 4, 0.22) transparent; }
   }
   body {
     font-family: var(--font-sans);
@@ -69,10 +69,8 @@
     min-height: 100vh;
   }
   body.bar-mode {
-    background-image:
-      radial-gradient(ellipse 75% 42% at 50% 0%, rgba(212, 175, 114, 0.09) 0%, transparent 65%),
-      radial-gradient(ellipse 50% 36% at 90% 38%, rgba(122, 54, 48, 0.11) 0%, transparent 62%);
-    background-attachment: fixed;
+    background-image: linear-gradient(180deg, #FFF7E2 0%, #FFFDF7 340px);
+    background-repeat: no-repeat;
   }
   input, button, textarea, select {
     font-family: inherit;
@@ -101,12 +99,12 @@
     background: var(--accent-dark);
   }
   body.bar-mode .top-banner {
-    background: #141218;
-    color: #E7C88D;
-    border-bottom: 1px solid rgba(217, 180, 119, 0.22);
+    background: #F6CF3B;
+    color: #040404;
+    border-bottom: 1px solid rgba(4, 4, 4, 0.08);
   }
   body.bar-mode .top-banner:hover {
-    background: #1C1922;
+    background: #ECC226;
   }
   .top-banner svg {
     width: 12px;
@@ -127,7 +125,7 @@
     transition: background-color .28s ease, border-color .28s ease;
   }
   body.bar-mode .site-nav {
-    background: rgba(9, 9, 11, 0.92);
+    background: rgba(255, 253, 247, 0.95);
     border-bottom-color: var(--border);
   }
   .site-nav-inner {
@@ -160,7 +158,7 @@
     font-weight: 600;
     font-size: 1.18rem;
     letter-spacing: -0.01em;
-    color: #FBF4E6;
+    color: #040404;
   }
   .brand-dot {
     color: var(--accent);
@@ -255,16 +253,48 @@
     transition: background .3s ease, border-color .3s ease;
   }
   body.bar-mode header.hero {
-    background:
-      radial-gradient(ellipse 65% 80% at 22% 18%, rgba(212, 175, 114, 0.13) 0%, transparent 65%),
-      radial-gradient(ellipse 45% 65% at 88% 85%, rgba(138, 48, 44, 0.16) 0%, transparent 65%),
-      #09090B;
-    border-bottom: 1px solid var(--border);
+    background: transparent;
+    border-bottom: none;
   }
   .hero-inner {
     max-width: 1360px;
     margin: 0 auto;
     text-align: left;
+    position: relative;
+  }
+  .happy-stamp {
+    display: none;
+    position: absolute;
+    top: 4px;
+    right: 6px;
+    width: 96px;
+    height: 96px;
+    border-radius: 50%;
+    background: #F6CF3B;
+    border: 1px solid #040404;
+    color: #040404;
+    transform: rotate(11deg);
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 0.09em;
+    text-transform: uppercase;
+    line-height: 1.25;
+    pointer-events: none;
+    user-select: none;
+  }
+  .happy-stamp .stamp-sub {
+    margin-top: 3px;
+    font-size: 9px;
+    font-weight: 600;
+    letter-spacing: 0.12em;
+    color: #E5451F;
+  }
+  body.bar-mode .happy-stamp {
+    display: flex;
   }
   .hero-eyebrow {
     font-size: 10.5px;
@@ -275,8 +305,8 @@
     margin-bottom: 0.65rem;
   }
   body.bar-mode .hero-eyebrow {
-    color: #D4AF72;
-    letter-spacing: 0.24em;
+    color: #D4411E;
+    letter-spacing: 0.22em;
   }
   header.hero h1 {
     font-family: var(--font-serif);
@@ -291,10 +321,10 @@
     font-style: italic;
     font-weight: 600;
     letter-spacing: -0.015em;
-    background: linear-gradient(180deg, #FBF4E6 0%, #E7CA92 62%, #C49650 100%);
-    -webkit-background-clip: text;
-    background-clip: text;
-    color: transparent;
+    color: #E5451F;
+    background: none;
+    -webkit-background-clip: initial;
+    background-clip: initial;
   }
   .hero-meta-grid {
     display: grid;
@@ -318,7 +348,7 @@
     max-width: 440px;
   }
   body.bar-mode .meta-col-desc {
-    color: rgba(245, 239, 230, 0.82);
+    color: var(--ink);
   }
   .meta-kv-row {
     border-top: 1px solid var(--border);
@@ -375,7 +405,7 @@
     transition: background-color .28s ease, border-color .28s ease;
   }
   body.bar-mode .toolbar-wrap {
-    background: rgba(9, 9, 11, 0.92);
+    background: rgba(255, 253, 247, 0.95);
     border-top-color: var(--border);
     border-bottom-color: var(--border);
   }
@@ -410,9 +440,9 @@
     transition: border-color .16s ease, background-color .2s ease;
   }
   body.bar-mode .search-box input {
-    background: #141218;
-    border-color: rgba(217, 180, 119, 0.25);
-    color: var(--ink);
+    background: #FFFFFF;
+    border-color: #DFD6C5;
+    color: #040404;
   }
   .search-box input::placeholder {
     color: var(--muted-light);
@@ -494,7 +524,7 @@
   .cats::-webkit-scrollbar-track { background: transparent; }
   .cats::-webkit-scrollbar-thumb { background: transparent; border-radius: 0; }
   .cats:hover::-webkit-scrollbar-thumb { background: rgba(4, 4, 4, 0.28); }
-  body.bar-mode .cats:hover::-webkit-scrollbar-thumb { background: rgba(212, 175, 114, 0.42); }
+  body.bar-mode .cats:hover::-webkit-scrollbar-thumb { background: rgba(229, 69, 31, 0.45); }
   @supports not selector(::-webkit-scrollbar) {
     .cats { scrollbar-width: none; }
   }
@@ -521,8 +551,9 @@
     border-color: rgba(4, 4, 4, 0.25);
   }
   body.bar-mode .cat-btn:hover {
-    border-color: rgba(212, 175, 114, 0.42);
-    color: #FBF4E6;
+    background: #EFE7D8;
+    border-color: rgba(4, 4, 4, 0.28);
+    color: #040404;
   }
   .cat-btn.active {
     background: var(--surface-muted);
@@ -531,9 +562,9 @@
     font-weight: 600;
   }
   body.bar-mode .cat-btn.active {
-    background: rgba(212, 175, 114, 0.16);
-    border-color: #D4AF72;
-    color: #F5E2B8;
+    background: #FFF1B8;
+    border-color: #040404;
+    color: #040404;
   }
   .cat-count {
     font-size: 10px;
@@ -546,7 +577,7 @@
     opacity: 0.72;
   }
   body.bar-mode .cat-btn.active .cat-count {
-    color: #E7C88D;
+    color: #040404;
   }
   .cat-btn svg {
     width: 12px;
@@ -590,13 +621,6 @@
   }
   .card:hover .card-img-wrap img {
     transform: scale(1.03);
-  }
-  body.bar-mode .card-img-wrap::after {
-    content: "";
-    position: absolute;
-    inset: 0;
-    background: linear-gradient(180deg, rgba(9, 9, 11, 0.2) 0%, transparent 32%, transparent 62%, rgba(9, 9, 11, 0.65) 100%);
-    pointer-events: none;
   }
   body.bar-mode .drink-card[data-id="7"] .card-img-wrap img {
     object-position: center 68%;
@@ -643,14 +667,14 @@
     color: #040404;
   }
   body.bar-mode .badge {
-    background: rgba(9, 9, 11, 0.82);
-    border: 1px solid rgba(212, 175, 114, 0.42);
-    color: #E8C98F;
+    background: #FFF1B8;
+    border: none;
+    color: #040404;
   }
   body.bar-mode .badge.is-fav {
-    background: #D4AF72;
-    border-color: #D4AF72;
-    color: #09090B;
+    background: #FFE0D4;
+    border: none;
+    color: #040404;
   }
   .fav-btn {
     position: absolute;
@@ -684,19 +708,19 @@
     color: #040404;
   }
   body.bar-mode .fav-btn {
-    background: rgba(9, 9, 11, 0.78);
-    border-color: rgba(212, 175, 114, 0.35);
-    color: #D4AF72;
+    background: rgba(255, 253, 247, 0.94);
+    border-color: rgba(4, 4, 4, 0.1);
+    color: #645B52;
   }
   body.bar-mode .fav-btn:hover {
-    background: #141218;
-    border-color: #D4AF72;
-    color: #FBF4E6;
+    background: #FFFFFF;
+    border-color: #040404;
+    color: #040404;
   }
   body.bar-mode .fav-btn.saved {
-    background: rgba(224, 99, 91, 0.22);
-    border-color: #E0635B;
-    color: #F28B84;
+    background: #FFE0D4;
+    border-color: #040404;
+    color: #E5451F;
   }
   .card-body {
     padding: 0.78rem 0 0;
@@ -719,7 +743,7 @@
     font-size: 1.12rem;
     font-weight: 600;
     letter-spacing: 0;
-    color: #FBF4E6;
+    color: #040404;
   }
   .card-sub-row {
     display: flex;
@@ -736,10 +760,10 @@
     text-overflow: ellipsis;
   }
   body.bar-mode .card-sub {
-    color: #D4AF72;
+    color: #D4411E;
     font-size: 0.7rem;
-    font-weight: 500;
-    letter-spacing: 0.1em;
+    font-weight: 600;
+    letter-spacing: 0.08em;
     text-transform: uppercase;
   }
   .ext-link {
@@ -788,11 +812,13 @@
     border-color: var(--border-strong);
   }
   body.bar-mode .spec-cell {
-    color: #D8CBB8;
+    background: #F6F1E7;
+    color: #040404;
   }
   body.bar-mode .spec-cell.primary {
-    border-color: rgba(212, 175, 114, 0.42);
-    color: #F2DBAC;
+    background: #FFF1B8;
+    border-color: #040404;
+    color: #040404;
   }
 
   /* Glossier Full-Width Sharp CTA Button */
@@ -815,14 +841,14 @@
     color: #FFFFFF;
   }
   body.bar-mode .btn-open {
-    background: transparent;
-    border-color: rgba(212, 175, 114, 0.5);
-    color: #EBD09B;
+    background: #FFFFFF;
+    border-color: #040404;
+    color: #040404;
   }
   body.bar-mode .btn-open:hover {
-    background: #D4AF72;
-    border-color: #D4AF72;
-    color: #09090B;
+    background: #E5451F;
+    border-color: #E5451F;
+    color: #FFFFFF;
   }
 
   .empty-state {
@@ -853,7 +879,7 @@
     padding: 1.5rem 1rem;
   }
   body.bar-mode .modal-backdrop {
-    background: rgba(4, 3, 6, 0.84);
+    background: rgba(20, 14, 10, 0.45);
   }
   .modal-backdrop.open { display: flex; }
   .modal {
@@ -868,7 +894,9 @@
     animation: fadeUp .16s ease-out;
   }
   body.bar-mode .modal {
-    box-shadow: 0 28px 72px rgba(0, 0, 0, 0.75);
+    background: #FFFDF7;
+    border-color: #040404;
+    box-shadow: 0 24px 60px rgba(0, 0, 0, 0.16);
   }
   @keyframes fadeUp {
     from { opacity: 0; transform: translateY(10px); }
@@ -910,14 +938,14 @@
     color: #FFFFFF;
   }
   body.bar-mode .modal-close {
-    background: rgba(9, 9, 11, 0.85);
-    border-color: rgba(212, 175, 114, 0.48);
-    color: #F5EFE6;
+    background: #FFFDF7;
+    border-color: #040404;
+    color: #040404;
   }
   body.bar-mode .modal-close:hover {
-    background: #D4AF72;
-    border-color: #D4AF72;
-    color: #09090B;
+    background: #E5451F;
+    border-color: #E5451F;
+    color: #FFFFFF;
   }
   .modal-content {
     padding: 1.75rem 1.9rem 2.1rem;
@@ -935,9 +963,9 @@
     margin-bottom: 0.75rem;
   }
   body.bar-mode .modal-cat {
-    background: rgba(212, 175, 114, 0.15);
-    border: 1px solid rgba(212, 175, 114, 0.36);
-    color: #EBD09B;
+    background: #FFF1B8;
+    border: none;
+    color: #040404;
   }
   .modal-title {
     font-family: var(--font-serif);
@@ -950,7 +978,7 @@
   }
   body.bar-mode .modal-title {
     font-style: italic;
-    color: #EBD09B;
+    color: #E5451F;
   }
   .modal-meta-bar {
     display: grid;
@@ -976,7 +1004,7 @@
     margin-bottom: 2px;
   }
   body.bar-mode .meta-chip strong {
-    color: #D4AF72;
+    color: #D4411E;
   }
   .modal-btn-row {
     display: flex;
@@ -1005,14 +1033,14 @@
     border-color: var(--accent-dark);
   }
   body.bar-mode .btn-primary {
-    background: #D4AF72;
-    border-color: #D4AF72;
-    color: #09090B;
+    background: #E5451F;
+    border-color: #E5451F;
+    color: #FFFFFF;
     font-weight: 600;
   }
   body.bar-mode .btn-primary:hover {
-    background: #E8C98F;
-    border-color: #E8C98F;
+    background: #C23514;
+    border-color: #C23514;
   }
   .btn-primary svg, .btn-secondary svg {
     width: 14px;
@@ -1042,9 +1070,9 @@
     color: #040404;
   }
   body.bar-mode .btn-secondary.saved {
-    background: rgba(224, 99, 91, 0.16);
-    border-color: #E0635B;
-    color: #F28B84;
+    background: #FFE0D4;
+    border-color: #040404;
+    color: #040404;
   }
   .recipe-cols {
     display: grid;
@@ -1066,8 +1094,8 @@
     margin-bottom: 0.95rem;
   }
   body.bar-mode .section-h {
-    color: #D4AF72;
-    border-bottom-color: rgba(212, 175, 114, 0.35);
+    color: #040404;
+    border-bottom-color: #040404;
   }
   .ing-list {
     list-style: none;
@@ -1132,9 +1160,9 @@
     margin-top: 0.12rem;
   }
   body.bar-mode .step-list li::before {
-    background: rgba(212, 175, 114, 0.14);
-    border: 1px solid rgba(212, 175, 114, 0.42);
-    color: #EBD09B;
+    background: #FFF1B8;
+    border: none;
+    color: #040404;
   }
   .notes-box {
     margin-top: 1.65rem;
@@ -1145,18 +1173,31 @@
     font-size: 0.88rem;
     color: var(--ink);
   }
+  .modal-credit {
+    margin-top: 1.35rem;
+    padding-top: 0.85rem;
+    border-top: 1px solid var(--border);
+    font-size: 0.74rem;
+    color: var(--muted);
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 0.5rem;
+  }
 
-  /* Glossier Pale Blush Footer */
+  /* Glossier Pale Blush / Aperitivo Peach Footer */
   footer {
     background: var(--blush-bg);
     border-top: 1px solid #EBDCE2;
     color: var(--ink);
-    padding: 2.4rem 24px;
+    padding: 2.3rem 24px 2rem;
     transition: background-color .28s ease, border-color .28s ease, color .28s ease;
   }
   body.bar-mode footer {
-    border-top-color: var(--border);
-    color: var(--muted);
+    background: #FDF1DF;
+    border-top-color: #EADBC4;
+    color: #040404;
   }
   .footer-inner {
     max-width: 1360px;
@@ -1176,7 +1217,16 @@
     font-family: var(--font-serif);
     font-style: italic;
     font-size: 1rem;
-    color: #E7C88D;
+    color: #040404;
+  }
+  .footer-disclaimer {
+    max-width: 1360px;
+    margin: 1.05rem auto 0;
+    padding-top: 0.9rem;
+    border-top: 1px solid rgba(4, 4, 4, 0.08);
+    font-size: 0.74rem;
+    line-height: 1.55;
+    color: var(--muted);
   }
   .footer-link {
     border: none;
@@ -1192,6 +1242,9 @@
   }
 
   @media (max-width: 760px) {
+    body.bar-mode .happy-stamp {
+      display: none;
+    }
     .hero-meta-grid {
       grid-template-columns: 1fr;
       gap: 1.25rem;
@@ -1226,14 +1279,14 @@
 <body>
 
 <button type="button" class="top-banner" id="topBanner" aria-label="Превключи раздел">
-  <span id="topBannerText">Ново · Открий вечерния коктейлен бар (14 класически коктейла)</span>
+  <span id="topBannerText">Happy Hour · Открий следобедния бар с 14 освежаващи коктейла</span>
   <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
 </button>
 
 <nav class="site-nav" aria-label="Раздели на сайта">
   <div class="site-nav-inner">
     <button type="button" class="brand-mark" id="brandBtn">
-      <span id="brandText">Готварска книга</span><span class="brand-dot">.</span>
+      <span id="brandText">Моята готварска книга</span><span class="brand-dot">.</span>
     </button>
     <div class="nav-modes" role="tablist">
       <button type="button" class="mode-btn active" id="modeKitchenBtn" data-mode="kitchen" role="tab" aria-selected="true">
@@ -1241,7 +1294,7 @@
         <span class="mode-badge" id="navFoodCount">(46)</span>
       </button>
       <button type="button" class="mode-btn" id="modeBarBtn" data-mode="bar" role="tab" aria-selected="false">
-        <span>Коктейлен бар</span>
+        <span>Happy Hour</span>
         <span class="mode-badge" id="navDrinkCount">(14)</span>
       </button>
     </div>
@@ -1255,12 +1308,17 @@
 
 <header class="hero">
   <div class="hero-inner">
-    <div class="hero-eyebrow" id="heroEyebrow">Лична кулинарна колекция</div>
+    <div class="happy-stamp" aria-hidden="true">
+      <span>Happy</span>
+      <span>Hour</span>
+      <span class="stamp-sub" id="stampCount">14 ✦</span>
+    </div>
+    <div class="hero-eyebrow" id="heroEyebrow">Изпробвани препоръки от интернет</div>
     <h1 id="heroTitle">Моята готварска книга</h1>
     <div class="hero-meta-grid">
       <div>
         <div class="meta-col-title" id="metaAboutTitle">За сборника</div>
-        <p class="meta-col-desc" id="heroDesc">46 подбрани рецепти с продукти, стъпки, снимки и директни линкове към оригиналните източници — напълно готови за ползване онлайн и офлайн.</p>
+        <p class="meta-col-desc" id="heroDesc">Лична селекция от 46 изпробвани рецепти от любими кулинарни сайтове и блогове — споделени единствено като препоръка с директен линк към оригиналния автор.</p>
       </div>
       <div>
         <div class="meta-col-title">Детайли</div>
@@ -1278,7 +1336,7 @@
         <div class="meta-kv-row">
           <span class="meta-kv-key" id="metaOtherKey">Друг раздел</span>
           <button type="button" class="meta-jump-link" id="heroSwitchLink">
-            <span id="heroSwitchText">Коктейлен бар (14)</span>
+            <span id="heroSwitchText">Happy Hour (14)</span>
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7"/><path d="M8 7h9v9"/></svg>
           </button>
         </div>
@@ -1326,10 +1384,11 @@
 
 <footer>
   <div class="footer-inner">
-    <span class="footer-brand" id="footerBrand">Готварска книга.</span>
-    <span id="siteFooter">Интерактивен сборник • 46 рецепти и 14 коктейла</span>
-    <button type="button" class="footer-link" id="footerSwitchBtn">Към коктейлния бар →</button>
+    <span class="footer-brand" id="footerBrand">Моята готварска книга.</span>
+    <span id="siteFooter">Изпробвани рецепти и препоръки • 46 ястия и 14 коктейла</span>
+    <button type="button" class="footer-link" id="footerSwitchBtn">Към Happy Hour →</button>
   </div>
+  <p class="footer-disclaimer">Рецептите и снимките в този сборник не са авторски — те са подбрани и лично изпробвани от открити източници в интернет и се споделят единствено като препоръка с директен линк към оригиналните им автори, които запазват всички права върху тях.</p>
 </footer>
 
 <script>
@@ -1427,38 +1486,41 @@ function setMode(mode, updateHash = true) {
   const realCatCount = getCategories().length - 2; // exclude "Всички" & "Любими"
   document.getElementById("metaCatsVal").textContent = String(realCatCount);
 
+  const stampEl = document.getElementById("stampCount");
+  if (stampEl) stampEl.textContent = `${DRINKS.length} ✦`;
+
   if (isBar) {
-    document.title = `Вечерен коктейлен бар — ${DRINKS.length} коктейла`;
-    document.getElementById("topBannerText").textContent = `Обратно към готварската книга (${RECIPES.length} рецепти)`;
-    document.getElementById("brandText").textContent = "Noir Bar";
-    document.getElementById("heroEyebrow").textContent = "Noir Lounge · Избрани коктейли";
-    document.getElementById("heroTitle").textContent = "Вечерен коктейлен бар";
+    document.title = `Happy Hour — ${DRINKS.length} коктейла`;
+    document.getElementById("topBannerText").textContent = `Обратно към Моята готварска книга (${RECIPES.length} рецепти)`;
+    document.getElementById("brandText").textContent = "Happy Hour";
+    document.getElementById("heroEyebrow").textContent = "Следобеден аперитив · Ранно парти";
+    document.getElementById("heroTitle").textContent = "Happy Hour";
     document.getElementById("metaAboutTitle").textContent = "За бара";
-    document.getElementById("heroDesc").textContent = `${DRINKS.length} класически коктейла с точни пропорции в милилитри, подходящи чаши, гарнитури и бармански трикове.`;
+    document.getElementById("heroDesc").textContent = `Свежа селекция от ${DRINKS.length} изпробвани коктейла за следобеден аперитив и ранно парти — подбрани от водещи бармански източници с точни пропорции и директен линк към оригиналите.`;
     document.getElementById("metaTotalKey").textContent = "Коктейли";
     document.getElementById("metaTotalVal").textContent = String(DRINKS.length);
-    document.getElementById("heroSwitchText").textContent = `Кухня (${RECIPES.length})`;
+    document.getElementById("heroSwitchText").textContent = `Моята готварска книга (${RECIPES.length})`;
     searchInput.placeholder = "Търси коктейл или съставка (напр. текила, вермут, лайм)...";
     document.getElementById("emptyTitle").textContent = "Няма намерени коктейли";
-    document.getElementById("footerBrand").textContent = "Noir Bar.";
-    document.getElementById("siteFooter").textContent = `Вечерен коктейлен бар • ${DRINKS.length} класически напитки`;
-    document.getElementById("footerSwitchBtn").textContent = "Към кухнята →";
+    document.getElementById("footerBrand").textContent = "Happy Hour.";
+    document.getElementById("siteFooter").textContent = `Следобедна селекция • ${DRINKS.length} изпробвани коктейла`;
+    document.getElementById("footerSwitchBtn").textContent = "Към готварската книга →";
   } else {
     document.title = `Моята готварска книга — ${RECIPES.length} рецепти`;
-    document.getElementById("topBannerText").textContent = `Ново · Открий вечерния коктейлен бар (${DRINKS.length} класически коктейла)`;
-    document.getElementById("brandText").textContent = "Готварска книга";
-    document.getElementById("heroEyebrow").textContent = "Лична кулинарна колекция";
+    document.getElementById("topBannerText").textContent = `Happy Hour · Открий следобедния бар с ${DRINKS.length} освежаващи коктейла`;
+    document.getElementById("brandText").textContent = "Моята готварска книга";
+    document.getElementById("heroEyebrow").textContent = "Изпробвани препоръки от интернет";
     document.getElementById("heroTitle").textContent = "Моята готварска книга";
     document.getElementById("metaAboutTitle").textContent = "За сборника";
-    document.getElementById("heroDesc").textContent = `${RECIPES.length} подбрани рецепти с продукти, стъпки, снимки и директни линкове към оригиналните източници — готови за ползване онлайн и офлайн.`;
+    document.getElementById("heroDesc").textContent = `Лична селекция от ${RECIPES.length} изпробвани рецепти от любими кулинарни сайтове и блогове — споделени единствено като препоръка с директен линк към оригиналния автор.`;
     document.getElementById("metaTotalKey").textContent = "Рецепти";
     document.getElementById("metaTotalVal").textContent = String(RECIPES.length);
-    document.getElementById("heroSwitchText").textContent = `Коктейлен бар (${DRINKS.length})`;
+    document.getElementById("heroSwitchText").textContent = `Happy Hour (${DRINKS.length})`;
     searchInput.placeholder = "Търси по име или продукт (напр. маскарпоне, ябълки)...";
     document.getElementById("emptyTitle").textContent = "Няма намерени рецепти";
-    document.getElementById("footerBrand").textContent = "Готварска книга.";
-    document.getElementById("siteFooter").textContent = `Интерактивен сборник • ${RECIPES.length} рецепти и ${DRINKS.length} коктейла`;
-    document.getElementById("footerSwitchBtn").textContent = "Към коктейлния бар →";
+    document.getElementById("footerBrand").textContent = "Моята готварска книга.";
+    document.getElementById("siteFooter").textContent = `Изпробвани рецепти и препоръки • ${RECIPES.length} ястия и ${DRINKS.length} коктейла`;
+    document.getElementById("footerSwitchBtn").textContent = "Към Happy Hour →";
   }
 
   activeCat = "Всички";
@@ -1648,6 +1710,10 @@ function openModal(id) {
       </div>
     </div>
     ${r.notes ? `<div class="notes-box"><strong>${isBar ? 'Барманска бележка:' : 'Бележка:'}</strong> ${escapeHtml(r.notes)}</div>` : ""}
+    <div class="modal-credit">
+      <span>Споделено като изпробвана препоръка — всички права принадлежат на оригиналния автор (${escapeHtml(r.source)}).</span>
+      <a class="ext-link" href="${escapeHtml(r.url)}" target="_blank" rel="noopener noreferrer"><span>Оригинал</span>${ICONS.arrowUpRight}</a>
+    </div>
   `;
 
   const bd = document.getElementById("modalBackdrop");
